@@ -1,0 +1,845 @@
+diff --git a/package/firmware/ipq-wifi/Makefile b/package/firmware/ipq-wifi/Makefile
+index e68de92..2f553f6 100644
+--- a/package/firmware/ipq-wifi/Makefile
++++ b/package/firmware/ipq-wifi/Makefile
+@@ -13,6 +13,11 @@ PKG_FLAGS:=nonshared
+ 
+ include $(INCLUDE_DIR)/package.mk
+ 
++define Build/Prepare
++	$(call Build/Prepare/Default)
++	if [ -d ./files ]; then $(CP) ./files/. $(PKG_BUILD_DIR)/; fi
++endef
++
+ define Build/Compile
+ endef
+ 
+@@ -39,6 +44,7 @@ ALLWIFIBOARDS:= \
+ 	askey_sbe1v1k \
+ 	asus_rt-ax89x \
+ 	avm_fritzbox-4050 \
++	avm_fritzbox-7510 \
+ 	buffalo_wxr-5950ax12 \
+ 	cambiumnetworks_xe34 \
+ 	cmcc_mr3000d-ci \
+@@ -267,6 +273,7 @@ $(eval $(call generate-ipq-wifi-package,aruba_ap-365,Aruba AP-365))
+ $(eval $(call generate-ipq-wifi-package,askey_sbe1v1k,Askey SBE1V1K))
+ $(eval $(call generate-ipq-wifi-package,asus_rt-ax89x,Asus RT-AX89X))
+ $(eval $(call generate-ipq-wifi-package,avm_fritzbox-4050,AVM FRITZ!Box 4050))
++$(eval $(call generate-ipq-wifi-package,avm_fritzbox-7510,AVM FRITZ!Box 7510))
+ $(eval $(call generate-ipq-wifi-package,buffalo_wxr-5950ax12,Buffalo WXR-5950AX12))
+ $(eval $(call generate-ipq-wifi-package,cambiumnetworks_xe34,Cambium Networks XE3-4))
+ $(eval $(call generate-ipq-wifi-package,cmcc_mr3000d-ci,CMCC MR3000D-CI))
+diff --git a/package/firmware/ipq-wifi/files/board-avm_fritzbox-7510.ipq5018 b/package/firmware/ipq-wifi/files/board-avm_fritzbox-7510.ipq5018
+new file mode 100644
+index 0000000000000000000000000000000000000000..4383562f0a14933322a513834c75a2b1dc2ba151
+GIT binary patch
+literal 131180
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/scripts/fit-avm-7510.sh b/scripts/fit-avm-7510.sh
+new file mode 100755
+index 0000000..14d2d93
+--- /dev/null
++++ b/scripts/fit-avm-7510.sh
+@@ -0,0 +1,122 @@
++#!/usr/bin/env bash
++# Build an AVM FIT image for the FRITZ!Box 7510 with one configuration per
++# hardware subrevision. EVA selects the configuration by name.
++#
++# usage: fit-avm-7510.sh <outfile> <kernel> <dtb-subrev0> <dtb-subrev2> \
++#                        <kernel-loadaddr> <dtb-loadaddr> [initrd]
++
++set -euo pipefail
++
++outfile="$1"
++kernel="$2"
++dtb0="$3"
++dtb2="$4"
++loadaddr="$5"
++dtbaddr="$6"
++initrd="${7:-}"
++
++kernel_src="$kernel"
++if [ "$outfile" = "$kernel" ]; then
++	kernel_src="${outfile}.kernel"
++	cp "$kernel" "$kernel_src"
++fi
++
++lzma_tool="${STAGING_DIR_HOST:-}/bin/lzma"
++if [ ! -x "$lzma_tool" ]; then
++	lzma_tool="$(command -v lzma)"
++fi
++
++"$lzma_tool" e "$dtb0" -lc3 -lp0 -pb2 "${dtb0}.lzma"
++"$lzma_tool" e "$dtb2" -lc3 -lp0 -pb2 "${dtb2}.lzma"
++
++initrd_image=""
++initrd_config=""
++if [ -n "$initrd" ]; then
++	initrd_image="
++		initrd-1 {
++			description = \"OpenWrt FRITZ!Box 7510 initrd\";
++			data = /incbin/(\"${initrd}\");
++			type = \"ramdisk\";
++			arch = \"arm64\";
++			os = \"linux\";
++			compression = \"none\";
++			hash-1 {
++				algo = \"crc32\";
++				value = <0>;
++			};
++		};"
++	initrd_config="
++			ramdisk = \"initrd-1\";"
++fi
++
++cat > "${outfile}.its" << EOF
++/dts-v1/;
++
++/ {
++	description = "AVM FIT for FRITZ!Box 7510";
++	#address-cells = <1>;
++
++	images {
++		kernel-1 {
++			description = "OpenWrt kernel";
++			data = /incbin/("${kernel_src}");
++			type = "kernel";
++			arch = "arm64";
++			os = "linux";
++			compression = "lzma";
++			load = <${loadaddr}>;
++			entry = <${loadaddr}>;
++			hash-1 {
++				algo = "crc32";
++				value = <0>;
++			};
++		};
++		fdt-0 {
++			description = "FRITZ!Box 7510 subrevision 0";
++			data = /incbin/("${dtb0}.lzma");
++			type = "flat_dt";
++			arch = "arm64";
++			compression = "lzma";
++			load = <${dtbaddr}>;
++			hash-1 {
++				algo = "crc32";
++				value = <0>;
++			};
++		};
++		fdt-2 {
++			description = "FRITZ!Box 7510 subrevision 2";
++			data = /incbin/("${dtb2}.lzma");
++			type = "flat_dt";
++			arch = "arm64";
++			compression = "lzma";
++			load = <${dtbaddr}>;
++			hash-1 {
++				algo = "crc32";
++				value = <0>;
++			};
++		};${initrd_image}
++	};
++
++	configurations {
++		default = "maple_HW271_config_1";
++		maple_HW271_config_0 {
++			description = "FRITZ!Box 7510 subrevision 0";
++			kernel = "kernel-1";
++			fdt = "fdt-0";${initrd_config}
++		};
++		maple_HW271_config_1 {
++			description = "FRITZ!Box 7510 subrevision 0";
++			kernel = "kernel-1";
++			fdt = "fdt-0";${initrd_config}
++		};
++		maple_HW271_config_2 {
++			description = "FRITZ!Box 7510 subrevision 2";
++			kernel = "kernel-1";
++			fdt = "fdt-2";${initrd_config}
++		};
++	};
++};
++EOF
++
++mkimage -f "${outfile}.its" "${outfile}.new"
++mv "${outfile}.new" "${outfile}"
+diff --git a/target/linux/qualcommax/dts/ipq5018-fritzbox-7510-hw2.dts b/target/linux/qualcommax/dts/ipq5018-fritzbox-7510-hw2.dts
+new file mode 100644
+index 0000000..c937e93
+--- /dev/null
++++ b/target/linux/qualcommax/dts/ipq5018-fritzbox-7510-hw2.dts
+@@ -0,0 +1,32 @@
++// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
++/*
++ * AVM FRITZ!Box 7510, hardware subrevision 2.
++ * OEM FIT configuration maple_HW271_config_2 selects this layout.
++ * The Connect/WPS LED is GPIO 39.
++ */
++
++/dts-v1/;
++
++#include "ipq5018-fritzbox-7510.dtsi"
++
++/ {
++	model = "AVM FRITZ!Box 7510 (subrevision 2)";
++	compatible = "avm,fritzbox-7510", "qcom,ipq5018";
++
++	leds {
++		led-wps {
++			function = LED_FUNCTION_WPS;
++			color = <LED_COLOR_ID_GREEN>;
++			gpios = <&tlmm 39 GPIO_ACTIVE_HIGH>;
++		};
++	};
++};
++
++&tlmm {
++	led_pins: led-pins {
++		pins = "gpio10", "gpio13", "gpio36", "gpio37", "gpio39", "gpio46";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++};
+diff --git a/target/linux/qualcommax/dts/ipq5018-fritzbox-7510.dts b/target/linux/qualcommax/dts/ipq5018-fritzbox-7510.dts
+new file mode 100644
+index 0000000..c2264fc
+--- /dev/null
++++ b/target/linux/qualcommax/dts/ipq5018-fritzbox-7510.dts
+@@ -0,0 +1,32 @@
++// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
++/*
++ * AVM FRITZ!Box 7510, hardware subrevision 0.
++ * OEM FIT configurations maple_HW271_config_0 and maple_HW271_config_1
++ * both select this board layout. The Connect/WPS LED is GPIO 43.
++ */
++
++/dts-v1/;
++
++#include "ipq5018-fritzbox-7510.dtsi"
++
++/ {
++	model = "AVM FRITZ!Box 7510";
++	compatible = "avm,fritzbox-7510", "qcom,ipq5018";
++
++	leds {
++		led-wps {
++			function = LED_FUNCTION_WPS;
++			color = <LED_COLOR_ID_GREEN>;
++			gpios = <&tlmm 43 GPIO_ACTIVE_HIGH>;
++		};
++	};
++};
++
++&tlmm {
++	led_pins: led-pins {
++		pins = "gpio10", "gpio13", "gpio36", "gpio37", "gpio43", "gpio46";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++};
+diff --git a/target/linux/qualcommax/dts/ipq5018-fritzbox-7510.dtsi b/target/linux/qualcommax/dts/ipq5018-fritzbox-7510.dtsi
+new file mode 100644
+index 0000000..b4100f4
+--- /dev/null
++++ b/target/linux/qualcommax/dts/ipq5018-fritzbox-7510.dtsi
+@@ -0,0 +1,254 @@
++// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
++/*
++ * Common device tree for the AVM FRITZ!Box 7510 (HW 271).
++ * Hardware subrevisions differ only in the WPS/Connect LED GPIO.
++ */
++
++#include "ipq5018.dtsi"
++#include "ipq5018-ess.dtsi"
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/leds/common.h>
++
++/ {
++	aliases {
++		led-boot = &led_power;
++		led-failsafe = &led_red;
++		led-running = &led_power;
++		led-upgrade = &led_red;
++		serial0 = &blsp1_uart1;
++	};
++
++	chosen {
++		bootargs = "ubi.mtd=ubi root=/dev/ubiblock0_0 swiotlb=1 coherent_pool=2M";
++		stdout-path = "serial0:115200n8";
++	};
++
++	keys {
++		compatible = "gpio-keys";
++		pinctrl-0 = <&button_pins>;
++		pinctrl-names = "default";
++
++		button-0 {
++			label = "wlan";
++			gpios = <&tlmm 17 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_RFKILL>;
++		};
++
++		button-1 {
++			label = "dect";
++			gpios = <&tlmm 19 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_PHONE>;
++		};
++
++		button-2 {
++			label = "wps";
++			gpios = <&tlmm 16 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_WPS_BUTTON>;
++		};
++	};
++
++	reg_usb_vbus: regulator-usb-vbus {
++		compatible = "regulator-fixed";
++		regulator-name = "usb_vbus";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		gpios = <&tlmm 18 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++	};
++
++	leds {
++		compatible = "gpio-leds";
++		pinctrl-0 = <&led_pins>;
++		pinctrl-names = "default";
++
++		led_red: led-info-red {
++			function = "info";
++			color = <LED_COLOR_ID_RED>;
++			gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;
++		};
++
++		led-info-green {
++			function = "info";
++			color = <LED_COLOR_ID_GREEN>;
++			gpios = <&tlmm 13 GPIO_ACTIVE_HIGH>;
++		};
++
++		led-dect {
++			function = "dect";
++			color = <LED_COLOR_ID_GREEN>;
++			gpios = <&tlmm 46 GPIO_ACTIVE_HIGH>;
++		};
++
++		led-wlan {
++			function = LED_FUNCTION_WLAN;
++			color = <LED_COLOR_ID_GREEN>;
++			gpios = <&tlmm 37 GPIO_ACTIVE_HIGH>;
++		};
++
++		led_power: led-power {
++			function = LED_FUNCTION_POWER;
++			color = <LED_COLOR_ID_GREEN>;
++			gpios = <&tlmm 36 GPIO_ACTIVE_HIGH>;
++		};
++	};
++};
++
++&blsp1_uart1 {
++	pinctrl-0 = <&serial_0_pins>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
++
++&mdio0 {
++	status = "okay";
++};
++
++&gmac0 {
++	label = "lan";
++
++	status = "okay";
++};
++
++&tlmm {
++	button_pins: button-pins {
++		pins = "gpio16", "gpio17", "gpio19";
++		function = "gpio";
++		drive-strength = <8>;
++		bias-pull-up;
++	};
++
++	qpic_pins: qpic-state {
++		clock-pins {
++			pins = "gpio9";
++			function = "qspi_clk";
++			drive-strength = <8>;
++			bias-disable;
++		};
++
++		cs-pins {
++			pins = "gpio8";
++			function = "qspi_cs";
++			drive-strength = <8>;
++			bias-disable;
++		};
++
++		data-pins {
++			pins = "gpio4", "gpio5", "gpio6", "gpio7";
++			function = "qspi_data";
++			drive-strength = <8>;
++			bias-disable;
++		};
++	};
++
++	serial_0_pins: uart0-state {
++		pins = "gpio20", "gpio21";
++		function = "blsp0_uart0";
++		drive-strength = <8>;
++		bias-disable;
++	};
++};
++
++&usb {
++	dr_mode = "host";
++
++	phys = <&usbphy0>;
++	phy-names = "usb2-phy";
++	qcom,select-utmi-as-pipe-clk;
++
++	status = "okay";
++};
++
++&usbphy0 {
++	vdd-supply = <&reg_usb_vbus>;
++
++	status = "okay";
++};
++
++&sleep_clk {
++	clock-frequency = <32000>;
++};
++
++&xo_board_clk {
++	clock-div = <4>;
++	clock-mult = <1>;
++};
++
++&qpic_nand {
++	pinctrl-0 = <&qpic_pins>;
++	pinctrl-names = "default";
++
++	status = "okay";
++
++	nand@0 {
++		compatible = "spi-nand";
++		reg = <0>;
++		nand-ecc-engine = <&qpic_nand>;
++		nand-bus-width = <8>;
++
++		partitions {
++			compatible = "fixed-partitions";
++			#address-cells = <1>;
++			#size-cells = <1>;
++
++			partition@0 {
++				label = "urlader";
++				reg = <0x00000000 0x540000>;
++				read-only;
++			};
++
++			partition@540000 {
++				label = "nand-tffs";
++				reg = <0x540000 0x800000>;
++				read-only;
++			};
++
++			partition@d40000 {
++				label = "fit0";
++				reg = <0xd40000 0x800000>;
++			};
++
++			partition@1540000 {
++				label = "fit1";
++				reg = <0x1540000 0x800000>;
++			};
++
++			partition@1d40000 {
++				label = "ubi";
++				reg = <0x1d40000 0x62c0000>;
++			};
++		};
++	};
++};
++
++&prng {
++	status = "okay";
++};
++
++&qfprom {
++	status = "okay";
++};
++
++&qpic_bam {
++	status = "okay";
++};
++
++&pwm {
++	status = "okay";
++};
++
++&q6v5_wcss {
++	firmware-name = "ath11k/IPQ5018/hw1.0/q6_fw.mdt",
++			"ath11k/IPQ5018/hw1.0/m3_fw.mdt";
++};
++
++&wifi {
++	qcom,rproc = <&q6v5_wcss>;
++	qcom,calibration-variant = "AVM-FritzBox7510";
++	qcom,ath11k-fw-memory-mode = <1>;
++	qcom,bdf-addr = <0x4c400000>;
++
++	status = "okay";
++};
+diff --git a/target/linux/qualcommax/image/ipq50xx.mk b/target/linux/qualcommax/image/ipq50xx.mk
+index 50eff9c..736c04b 100644
+--- a/target/linux/qualcommax/image/ipq50xx.mk
++++ b/target/linux/qualcommax/image/ipq50xx.mk
+@@ -17,6 +17,14 @@ define Build/avm-header
+ 	mv $@.new $@
+ endef
+ 
++define Build/fit-avm-7510
++	$(TOPDIR)/scripts/fit-avm-7510.sh $@ $@ \
++		$(KDIR)/image-ipq5018-fritzbox-7510.dtb \
++		$(KDIR)/image-ipq5018-fritzbox-7510-hw2.dtb \
++		$(KERNEL_LOADADDR) $(DEVICE_DTS_LOADADDR) \
++		$(if $(and $(findstring with-initrd,$(1)),$(CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE)),$(KERNEL_BUILD_DIR)/initrd$(if $(TARGET_PER_DEVICE_ROOTFS),.$(ROOTFS_ID/$(DEVICE_NAME))).cpio$(strip $(call Build/initrd_compression)))
++endef
++
+ define Build/avm-container
+ 	$(TOPDIR)/scripts/mkits-avm-container.sh \
+ 		$@.its $@ $(AVM_CONTAINER_CONFIG) $(KERNEL_LOADADDR)
+@@ -78,6 +86,26 @@ define Device/avm_fritzbox-4050
+ endef
+ TARGET_DEVICES += avm_fritzbox-4050
+ 
++define Device/avm_fritzbox-7510
++	$(call Device/FitImageLzma)
++	DEVICE_VENDOR := AVM
++	DEVICE_MODEL := FRITZ!Box 7510
++	DEVICE_DTS := ipq5018-fritzbox-7510 ipq5018-fritzbox-7510-hw2
++	DEVICE_DTS_LOADADDR := 0x43000000
++	AVM_CONTAINER_CONFIG := maple_HW271_config_1
++	SOC := ipq5018
++	KERNEL = kernel-bin | lzma | fit-avm-7510 | avm-header | \
++		check-size $$(KERNEL_SIZE)
++	KERNEL_INITRAMFS = kernel-bin | lzma | fit-avm-7510 with-initrd | \
++		avm-header | avm-container | avm-header
++	KERNEL_SIZE := 8192k
++	DEVICE_PACKAGES := ath11k-firmware-ipq5018 \
++		ipq-wifi-avm_fritzbox-7510 \
++		fritz-caldata -uboot-envtools \
++		luci
++endef
++TARGET_DEVICES += avm_fritzbox-7510
++
+ define Device/cmcc_mr3000d-ci
+ 	$(call Device/FitImageLzma)
+ 	$(call Device/UbiFit)
+diff --git a/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/01_leds b/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/01_leds
+index 6202221..6f33151 100644
+--- a/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/01_leds
++++ b/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/01_leds
+@@ -13,6 +13,9 @@ avm,fritzbox-4050)
+ 	ucidef_set_led_netdev "wan" "WAN" "green:info" "wan"
+ 	ucidef_set_led_netdev "wlan" "WLAN" "green:wlan" "phy0-ap0" "link tx rx"
+ 	;;
++avm,fritzbox-7510)
++	ucidef_set_led_netdev "wlan" "WLAN" "green:wlan" "phy0-ap0" "link tx rx"
++	;;
+ cmcc,pz-l8|\
+ cmcc,rax3000q|\
+ elecom,wrc-x3000gs2|\
+diff --git a/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network b/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network
+index 5dcc63d..f3673f0 100644
+--- a/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network
++++ b/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network
+@@ -7,6 +7,9 @@ ipq50xx_setup_interfaces()
+ {
+ 	local board="$1"
+ 	case $board in
++	avm,fritzbox-7510)
++		ucidef_set_interface_lan "eth0"
++		;;
+ 	elecom,wrc-x3000gs2|\
+ 	elecom,wrc-x3000gst2|\
+ 	iodata,wn-dax3000gr|\
+@@ -77,6 +80,11 @@ ipq50xx_setup_macs()
+ 		[ -n "$lan_mac" ] && ucidef_set_network_device_mac "eth1" "$lan_mac"
+ 		[ -n "$lan_mac" ] && ucidef_set_label_macaddr "$lan_mac"
+ 		;;
++	avm,fritzbox-7510)
++		lan_mac=$(cat /proc/device-tree/chosen/maca)
++		[ -n "$lan_mac" ] && ucidef_set_interface_macaddr "lan" $lan_mac
++		[ -n "$lan_mac" ] && ucidef_set_label_macaddr "$lan_mac"
++		;;
+ 	mercusys,mr80x-v2|\
+ 	tplink,archer-ax55-v1)
+ 		# factory MAC is 6 raw bytes in tp_data/default-mac, mounted
+diff --git a/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata b/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
+index 4d3d310..c0b348d 100644
+--- a/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
++++ b/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
+@@ -9,7 +9,8 @@ board=$(board_name)
+ case "$FIRMWARE" in
+ "ath11k/IPQ5018/hw1.0/cal-ahb-c000000.wifi.bin")
+ 	case "$board" in
+-	avm,fritzbox-4050)
++	avm,fritzbox-4050|\
++	avm,fritzbox-7510)
+ 		/usr/bin/fritz_cal_extract -i 44 -s 0x480800 -e 0x207 \
+ 			-l 131072 -o /lib/firmware/$FIRMWARE \
+ 			$(find_mtd_chardev "urlader")
+diff --git a/target/linux/qualcommax/ipq50xx/base-files/lib/upgrade/platform.sh b/target/linux/qualcommax/ipq50xx/base-files/lib/upgrade/platform.sh
+index 40afd5a..a105057 100644
+--- a/target/linux/qualcommax/ipq50xx/base-files/lib/upgrade/platform.sh
++++ b/target/linux/qualcommax/ipq50xx/base-files/lib/upgrade/platform.sh
+@@ -178,7 +178,8 @@ platform_check_image() {
+ 
+ platform_pre_upgrade() {
+ 	case "$(board_name)" in
+-	avm,fritzbox-4050)
++	avm,fritzbox-4050|\
++	avm,fritzbox-7510)
+ 		fritzbox_remove_oem_ubi_volumes
+ 		;;
+ 	xiaomi,ax6000)
+@@ -189,7 +190,8 @@ platform_pre_upgrade() {
+ 
+ platform_do_upgrade() {
+ 	case "$(board_name)" in
+-	avm,fritzbox-4050)
++	avm,fritzbox-4050|\
++	avm,fritzbox-7510)
+ 		sync
+ 		CI_KERNPART="fit0"
+ 		nand_do_flash_file "$1" || nand_do_upgrade_failed
+diff --git a/target/linux/qualcommax/patches-6.18/0990-avm-eva-fdt-header.patch b/target/linux/qualcommax/patches-6.18/0990-avm-eva-fdt-header.patch
+new file mode 100644
+index 0000000..8cd9169
+--- /dev/null
++++ b/target/linux/qualcommax/patches-6.18/0990-avm-eva-fdt-header.patch
+@@ -0,0 +1,55 @@
++From: Leonard Anderweit <leonard.anderweit@gmail.com>
++Subject: arm64: repair the DTB header written by AVM EVA
++
++AVM EVA rewrites the DTB header with swapped size fields. Repair that
++signature before the kernel validates the blob.
++
++--- a/arch/arm64/kernel/setup.c	2026-12-27 02:27:04.004133117 +0000
+++++ b/arch/arm64/kernel/setup.c	2026-12-27 02:27:04.024133095 +0000
++@@ -33,6 +33,8 @@
++ #include <linux/scs.h>
++ #include <linux/mm.h>
++ 
+++#include <linux/libfdt.h>
+++#include <linux/byteorder/generic.h>
++ #include <asm/acpi.h>
++ #include <asm/fixmap.h>
++ #include <asm/cpu.h>
++@@ -167,6 +169,28 @@
++ 		pr_warn("Large number of MPIDR hash buckets detected\n");
++ }
++ 
+++
+++static void __init fixup_avm_eva_fdt_header(void *dt_virt)
+++{
+++	struct fdt_header *h = dt_virt;
+++	u32 total = fdt32_to_cpu(h->totalsize);
+++	u32 off_rsv = fdt32_to_cpu(h->off_mem_rsvmap);
+++	u32 off_struct = fdt32_to_cpu(h->off_dt_struct);
+++	u32 off_strings = fdt32_to_cpu(h->off_dt_strings);
+++
+++	if (!dt_virt || fdt_check_header(dt_virt) != -FDT_ERR_TRUNCATED)
+++		return;
+++	if (!(off_rsv < off_struct && off_struct < off_strings &&
+++	      off_strings <= total))
+++		return;
+++	/* signature: the strings size is correct but byte swapped */
+++	if (swab32(fdt32_to_cpu(h->size_dt_strings)) != total - off_strings)
+++		return;
+++
+++	h->size_dt_struct = cpu_to_fdt32(off_strings - off_struct);
+++	h->size_dt_strings = cpu_to_fdt32(total - off_strings);
+++}
+++
++ static void __init setup_machine_fdt(phys_addr_t dt_phys)
++ {
++ 	int size = 0;
++@@ -176,6 +200,8 @@
++ 	if (dt_virt)
++ 		memblock_reserve(dt_phys, size);
++ 
+++	fixup_avm_eva_fdt_header(dt_virt);
+++
++ 	/*
++ 	 * dt_virt is a fixmap address, hence __pa(dt_virt) can't be used.
++ 	 * Pass dt_phys directly.
