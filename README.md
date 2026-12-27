@@ -22,7 +22,7 @@ Ein Image deckt beide bekannten Hardware-Unterrevisionen ab. EVA wählt die FIT-
 
 ## Was läuft
 
-Die folgenden Punkte beschreiben das gebaute Geräteprofil. Der RAM-Start auf der Box selbst ist in dieser Umgebung nicht bestätigt.
+Die folgenden Punkte beschreiben das gebaute Geräteprofil. Der RAM-Start auf der Box selbst ist in dieser Umgebung nicht bestätigt. Im RAM-Image ist kein WLAN enthalten. WLAN kommt erst mit dem installierten System.
 
 - seriell 115200
 - der eine Gigabit-LAN-Port über den internen IPQ5018-PHY
@@ -55,7 +55,7 @@ Vorher die FRITZ!Box-Daten sichern. Die AVM-Recovery bleibt der Rückweg: [https
 
 3. Die FRITZ!Box einschalten. Der Zeitpunkt danach ist egal, das Skript verbindet sich selbst, sobald der Bootloader antwortet.
 
-4. PC auf `192.168.1.2/24` stellen. Im RAM-Image ist LuCI nicht enthalten. Per SSH anmelden, das Passwort ist leer:
+4. Wenn nur die Power-LED dauerhaft leuchtet, den PC auf `192.168.1.2/24` stellen. Im RAM-Image ist LuCI nicht enthalten. Per SSH anmelden, das Passwort ist leer:
 
 ```bash
 ssh root@192.168.1.1
