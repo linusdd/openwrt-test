@@ -44,8 +44,8 @@ Die Meldung `200 Media sent to MEDIA_SDRAM` heißt nur, dass der Upload fertig i
 
 Vorher die FRITZ!Box-Daten sichern. Die AVM-Recovery bleibt der Rückweg: [https://fritz.com/en/pages/recover](https://fritz.com/en/pages/recover).
 
-1. PC per Kabel an den LAN-Port, Adresse `192.168.178.2/24`.
-2. Box einschalten. Sobald nur die Power-LED blinkt:
+1. PC per Kabel an den LAN-Port, Adresse `192.168.178.2/24`. Die Box bleibt zunächst aus.
+2. Das Skript starten. Es wartet auf den Bootloader:
 
 ```bash
 ./scripts/eva_ramboot.py --ramsize 0x20000000 --ramstart 0x40000000 \
@@ -53,13 +53,15 @@ Vorher die FRITZ!Box-Daten sichern. Die AVM-Recovery bleibt der Rückweg: [https
   firmware/openwrt-qualcommax-ipq50xx-avm_fritzbox-7510-initramfs-uImage.itb
 ```
 
-3. PC auf `192.168.1.2/24` stellen. Im RAM-Image ist LuCI nicht enthalten. Per SSH anmelden, das Passwort ist leer:
+3. Die FRITZ!Box einschalten. Der Zeitpunkt danach ist egal, das Skript verbindet sich selbst, sobald der Bootloader antwortet.
+
+4. PC auf `192.168.1.2/24` stellen. Im RAM-Image ist LuCI nicht enthalten. Per SSH anmelden, das Passwort ist leer:
 
 ```bash
 ssh root@192.168.1.1
 ```
 
-4. Das Installationsimage auf die Box kopieren und einspielen:
+5. Das Installationsimage auf die Box kopieren und einspielen:
 
 ```bash
 scp firmware/openwrt-qualcommax-ipq50xx-avm_fritzbox-7510-squashfs-sysupgrade.bin \
