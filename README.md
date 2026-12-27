@@ -60,7 +60,7 @@ Der Initramfs-Kernel schreibt den von EVA beschädigten Device-Tree-Header vor d
 ./scripts/build.sh
 ```
 
-Der Bau braucht die üblichen OpenWrt-Hostpakete, etwa 30 GiB Plattenplatz und einen C-Compiler mit passendem `libstdc++`.
+Der Bau braucht die üblichen OpenWrt-Hostpakete, etwa 30 GiB Plattenplatz und einen C-Compiler mit passendem `libstdc++`. Ein eigenes `OPENWRT_DIR` wird nur mit `OPENWRT_RESET=1` zurückgesetzt.
 
 ## Herkunft
 

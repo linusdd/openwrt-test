@@ -4,12 +4,21 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OPENWRT_COMMIT="1e7005674ee9c266bdf60dc05e3ecbd083845e27"
-WORKDIR="${OPENWRT_DIR:-$ROOT/build/openwrt}"
+DEFAULT_WORKDIR="$ROOT/build/openwrt"
+WORKDIR="${OPENWRT_DIR:-$DEFAULT_WORKDIR}"
 JOBS="${JOBS:-$(nproc)}"
 
+mkdir -p "$(dirname "$WORKDIR")"
 if [ ! -d "$WORKDIR/.git" ]; then
-	mkdir -p "$(dirname "$WORKDIR")"
 	git clone https://github.com/openwrt/openwrt.git "$WORKDIR"
+fi
+WORKDIR="$(cd "$WORKDIR" && pwd)"
+
+# The default checkout is disposable. An externally supplied tree is reset
+# only when the caller explicitly allows that.
+if [ "$WORKDIR" != "$DEFAULT_WORKDIR" ] && [ "${OPENWRT_RESET:-}" != "1" ]; then
+	echo "Refusing to reset $WORKDIR. Set OPENWRT_RESET=1 to discard its local changes." >&2
+	exit 1
 fi
 
 git -C "$WORKDIR" fetch --depth 1 origin "$OPENWRT_COMMIT"
@@ -46,8 +55,12 @@ fi
 make -j"$JOBS"
 
 OUT="$WORKDIR/bin/targets/qualcommax/ipq50xx"
+INITRAMFS="openwrt-qualcommax-ipq50xx-avm_fritzbox-7510-initramfs-uImage.itb"
+SYSUPGRADE="openwrt-qualcommax-ipq50xx-avm_fritzbox-7510-squashfs-sysupgrade.bin"
 mkdir -p "$ROOT/firmware"
-cp "$OUT"/openwrt-qualcommax-ipq50xx-avm_fritzbox-7510-initramfs-uImage.itb "$ROOT/firmware/"
-cp "$OUT"/openwrt-qualcommax-ipq50xx-avm_fritzbox-7510-squashfs-sysupgrade.bin "$ROOT/firmware/"
-( cd "$ROOT/firmware" && sha256sum openwrt-qualcommax-ipq50xx-avm_fritzbox-7510-* > SHA256SUMS )
+STAGE="$(mktemp -d "$ROOT/firmware/.publish.XXXXXX")"
+cp "$OUT/$INITRAMFS" "$OUT/$SYSUPGRADE" "$STAGE/"
+( cd "$STAGE" && sha256sum "$INITRAMFS" "$SYSUPGRADE" > SHA256SUMS )
+mv "$STAGE/$INITRAMFS" "$STAGE/$SYSUPGRADE" "$STAGE/SHA256SUMS" "$ROOT/firmware/"
+rmdir "$STAGE"
 echo "Images written to $ROOT/firmware"
