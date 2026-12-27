@@ -677,7 +677,7 @@ index 50eff9c..736c04b 100644
  define Build/avm-container
  	$(TOPDIR)/scripts/mkits-avm-container.sh \
  		$@.its $@ $(AVM_CONTAINER_CONFIG) $(KERNEL_LOADADDR)
-@@ -78,6 +86,26 @@ define Device/avm_fritzbox-4050
+@@ -78,6 +86,25 @@ define Device/avm_fritzbox-4050
  endef
  TARGET_DEVICES += avm_fritzbox-4050
  
@@ -687,12 +687,11 @@ index 50eff9c..736c04b 100644
 +	DEVICE_MODEL := FRITZ!Box 7510
 +	DEVICE_DTS := ipq5018-fritzbox-7510 ipq5018-fritzbox-7510-hw2
 +	DEVICE_DTS_LOADADDR := 0x43000000
-+	AVM_CONTAINER_CONFIG := maple_HW271_config_1
 +	SOC := ipq5018
 +	KERNEL = kernel-bin | lzma | fit-avm-7510 | avm-header | \
 +		check-size $$(KERNEL_SIZE)
 +	KERNEL_INITRAMFS = kernel-bin | lzma | fit-avm-7510 with-initrd | \
-+		avm-header | avm-container | avm-header
++		avm-header
 +	KERNEL_SIZE := 8192k
 +	DEVICE_PACKAGES := ath11k-firmware-ipq5018 \
 +		ipq-wifi-avm_fritzbox-7510 \
