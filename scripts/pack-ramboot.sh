@@ -41,7 +41,7 @@ rm -rf \
 	"$SLIM/lib/firmware/ath11k" \
 	"$SLIM/lib/apk" \
 	"$SLIM/usr/lib/lua" \
-	"$SLIM/usr/lib/ucode" \
+	"$SLIM/usr/lib/ucode/luci" \
 	"$SLIM/usr/share/luci" \
 	"$SLIM/usr/share/hostap" \
 	"$SLIM/usr/share/rpcd"
