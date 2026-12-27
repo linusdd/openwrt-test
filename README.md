@@ -1,1 +1,69 @@
-# openwrt-test
+# OpenWrt für die FRITZ!Box 7510
+
+Dieses Repository enthält ein OpenWrt-Image für die AVM FRITZ!Box 7510 und den Patch, mit dem es gebaut wurde.
+
+Die 7510 verwendet denselben SoC wie die bereits unterstützte FRITZ!Box 4050: Qualcomm IPQ5018, 512 MiB RAM, 128 MiB SPI-NAND. Die 7530/7520-Images passen nicht, weil diese Geräte IPQ4019 und 32-Bit-ARM verwenden.
+
+## Images
+
+| Datei | Zweck |
+| --- | --- |
+| `firmware/openwrt-qualcommax-ipq50xx-avm_fritzbox-7510-initramfs-uImage.itb` | RAM-Boot über EVA |
+| `firmware/openwrt-qualcommax-ipq50xx-avm_fritzbox-7510-squashfs-sysupgrade.bin` | Installation in den NAND |
+
+Prüfsummen stehen in `firmware/SHA256SUMS`.
+
+Gebaut gegen OpenWrt `1e7005674ee9c266bdf60dc05e3ecbd083845e27` (Snapshot, Kernel 6.18.68), mit LuCI.
+
+Ein Image deckt beide bekannten Hardware-Unterrevisionen ab. EVA wählt die FIT-Konfiguration:
+
+- `maple_HW271_config_0` und `maple_HW271_config_1`: Unterrevision 0, Connect/WPS-LED an GPIO 43
+- `maple_HW271_config_2`: Unterrevision 2, Connect/WPS-LED an GPIO 39
+
+## Was läuft
+
+- Boot, seriell 115200
+- der eine Gigabit-LAN-Port über den internen IPQ5018-PHY
+- 2,4-GHz-WLAN über ath11k, Board-Daten aus der FRITZ!OS-Firmware 08.51 (`bdwlan_HW271_1.b23`)
+- Kalibrierung und WLAN-MAC aus der Urlader-Partition
+- USB 2.0, Tasten, LEDs
+
+## Was nicht läuft
+
+- DSL-Modem (MaxLinear VRX518). Der LAN-Port ist deshalb als LAN eingerichtet, nicht als WAN. Internetzugang geht über ein vorgeschaltetes Modem oder einen anderen Router.
+- DECT
+- analoger Telefonanschluss
+
+## Installation
+
+Die Images sind gebaut und strukturell geprüft. Auf der Hardware selbst wurden sie in dieser Umgebung nicht gestartet.
+
+Vorher die FRITZ!Box-Daten sichern. Die AVM-Recovery bleibt der Rückweg: [https://fritz.com/en/pages/recover](https://fritz.com/en/pages/recover).
+
+1. PC per Kabel an den LAN-Port, Adresse `192.168.178.2/24`.
+2. Box einschalten. Sobald nur die Power-LED blinkt:
+
+```bash
+./scripts/eva_ramboot.py --ramsize 0x20000000 --ramstart 0x40000000 \
+  192.168.178.1 \
+  firmware/openwrt-qualcommax-ipq50xx-avm_fritzbox-7510-initramfs-uImage.itb
+```
+
+3. PC auf `192.168.1.2/24` stellen und LuCI unter `http://192.168.1.1` öffnen.
+4. Dort `firmware/openwrt-qualcommax-ipq50xx-avm_fritzbox-7510-squashfs-sysupgrade.bin` einspielen.
+
+Der Initramfs-Kernel schreibt den von EVA beschädigten Device-Tree-Header vor dem Start zurück. Ohne diese Korrektur bleibt der Kernel stehen, bevor die serielle Konsole etwas ausgibt.
+
+## Neu bauen
+
+```bash
+./scripts/build.sh
+```
+
+Der Bau braucht die üblichen OpenWrt-Hostpakete, etwa 30 GiB Plattenplatz und einen C-Compiler mit passendem `libstdc++`. Ein eigenes `OPENWRT_DIR` wird nur mit `OPENWRT_RESET=1` zurückgesetzt.
+
+## Herkunft
+
+Gerätebaum, Flash-Aufteilung, LED- und Tasten-GPIOs sowie die FIT-Namen stammen aus der OEM-Firmware 08.51 und aus dem Gerätetree der FRITZ!Box 4050. Die Board-Daten sind aus `FRITZ.Box_7510-08.51.image` entnommen und als ath11k-`board-2.bin` mit der Variante `AVM-FritzBox7510` verpackt.
+
+Der frühe 7510-Ansatz von Leonard Anderweit (OpenWrt-Forum, Dezember 2026) bestätigt denselben SoC und denselben Installationsweg. Dieser Stand ist auf den aktuellen OpenWrt-Baum und auf beide Hardware-Unterrevisionen angepasst.
